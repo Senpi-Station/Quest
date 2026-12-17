@@ -42,6 +42,18 @@ public final class MainMenu extends QuestMenu {
         placeholders.put("weekly-active", String.valueOf(weeklyOpen));
         placeholders.put("completed", String.valueOf(completed));
         placeholders.put("earned", plugin.economyManager().format(earned));
+        double progressSum = 0;
+        int progressCount = 0;
+        if (cache != null) {
+            for (QuestInstance quest : cache.quests()) {
+                if (quest.status().isOpen()) {
+                    progressSum += quest.progressRatio();
+                    progressCount++;
+                }
+            }
+        }
+        placeholders.put("progress", String.valueOf(progressCount == 0 ? 0
+                : Math.round(progressSum * 100 / progressCount)));
 
         place(inventory, layout, "info", placeholders);
         placeAction(inventory, layout, "daily", "open-daily", placeholders);

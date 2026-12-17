@@ -51,7 +51,7 @@ public final class GuiConfig {
     }
 
     private static final List<String> REQUIRED_MENUS = List.of(
-            "main", "daily", "weekly", "categories", "detail", "chains", "history", "stats");
+            "main", "daily", "weekly", "categories", "detail", "chains", "chain-detail", "history", "stats");
 
     private final QuestPlugin plugin;
     private Map<String, Menu> menus = Map.of();
@@ -63,6 +63,7 @@ public final class GuiConfig {
     private boolean glowWhenCompleted = true;
     private ItemText questItemText = new ItemText("{quest}", List.of());
     private ItemText chainItemText = new ItemText("{chain}", List.of());
+    private ItemText chainStageItemText = new ItemText("{stage}", List.of());
     private ItemText historyItemText = new ItemText("{quest}", List.of());
     private ItemText statisticsItemText = new ItemText("{player}", List.of());
     private String objectiveLine = "&8» &7{objective} &8({progress}/{required})";
@@ -77,7 +78,12 @@ public final class GuiConfig {
         if (!file.exists()) {
             plugin.saveResource("gui.yml", false);
         }
-        YamlConfiguration yaml = YamlConfiguration.loadConfiguration(file);
+        YamlConfiguration yaml;
+        try (var bundled = plugin.getResource("gui.yml")) {
+            yaml = YamlDefaults.loadWithDefaults(bundled, file);
+        } catch (java.io.IOException exception) {
+            throw new ConfigException("Could not read the bundled gui.yml", exception);
+        }
         ConfigurationSection menusSection = yaml.getConfigurationSection("menus");
         if (menusSection == null) {
             throw new ConfigException("gui.yml: missing 'menus' section");
@@ -138,6 +144,8 @@ public final class GuiConfig {
         }
         chainItemText = itemText(yaml.getConfigurationSection("chain-items"),
                 new ItemText("{chain}", List.of()));
+        chainStageItemText = itemText(yaml.getConfigurationSection("chain-stage-items"),
+                new ItemText("{stage}", List.of()));
         historyItemText = itemText(yaml.getConfigurationSection("history-items"),
                 new ItemText("{quest}", List.of()));
         statisticsItemText = itemText(yaml.getConfigurationSection("statistics-items"),
@@ -310,6 +318,10 @@ public final class GuiConfig {
 
     public ItemText chainItemText() {
         return chainItemText;
+    }
+
+    public ItemText chainStageItemText() {
+        return chainStageItemText;
     }
 
     public ItemText historyItemText() {

@@ -24,8 +24,9 @@ persistence, automatic cycle resets and durable Vault reward payments.
 - 12 objective types with multiple objectives per quest, optional world conditions
   and group aliases (`ORES`, `LOGS`, `LEAVES`, `MONSTER`, `ANIMAL`).
 - Quest chains with stored stage progress, per-stage rewards and optional weekly
-  reset (`continue-across-cycles`).
-- Automatic money rewards through the server's existing Vault economy.
+  reset (`continue-across-cycles`). Each chain has a stage-by-stage detail menu.
+- Automatic money rewards through the server's existing Vault economy, with
+  action-bar objective feedback and a completion title (both configurable).
 - Durable reward transactions (`PENDING → PROCESSING → PAID/FAILED`), unique per
   quest, with an admin reconciliation flow for crash-ambiguous payments.
 - Fully configurable 54-slot journal GUI with paging, tabs, category filters, quest
@@ -89,7 +90,9 @@ bundled.
 
 All files live in `plugins/Quest/` and are validated on startup and reload. An
 invalid value aborts startup with the exact YAML path instead of silently using a
-default. `database.file`, `economy.*` and `gui.refresh-seconds` are read at startup
+default. Missing keys in `gui.yml`/`messages.yml` are filled from the bundled
+defaults in memory, so plugin upgrades never break an older config file.
+`database.file`, `economy.*` and `gui.refresh-seconds` are read at startup
 only; the rest hot-reloads with `/quest admin reload`.
 
 ### config.yml
@@ -102,6 +105,7 @@ only; the rest hot-reloads with `/quest admin reload`.
 | `quests.reward-multiplier` | Multiplies generated money rewards |
 | `quests.difficulty-weights` | Weight per difficulty |
 | `quests.category-weights` | Weight per category |
+| `notifications.actionbar` / `titles` | Objective action bar / quest completion title |
 | `reset.timezone` | IANA zone or `auto` (server JVM zone) |
 | `reset.daily-time` / `weekly-day` / `weekly-time` | Reset schedule |
 | `database.file` | SQLite file name inside the plugin folder |
@@ -201,7 +205,7 @@ category icon and sound. Placeholders are documented at the top of the file.
 | `/quest admin reset <player>` | `quest.admin.reset` | Expire and regenerate a player's timed quests |
 | `/quest admin regenerate <player>` | `quest.admin.regenerate` | Delete and regenerate a player's timed quests |
 | `/quest admin resetall` | `quest.admin.resetall` | Reset every known player |
-| `/quest admin transactions <player>` | `quest.admin.transactions` | Recent reward transactions |
+| `/quest admin transactions [player]` | `quest.admin.transactions` | Recent reward transactions, or every transaction needing attention when no player is given |
 | `/quest admin reconcile <id> [mark-paid\|retry\|mark-failed]` | `quest.admin.reconcile` | Resolve uncertain rewards |
 | `/quest admin backup` | `quest.admin.backup` | Write a database backup |
 
@@ -241,6 +245,8 @@ most one payment per quest and an explicit audit trail for the ambiguous window.
 - File: `plugins/Quest/quests.db` (SQLite, WAL mode, foreign keys on).
 - Schema version tracked in `PRAGMA user_version`; migrations run automatically and
   transactionally at startup. A newer schema than the plugin supports is refused.
+- Before any migration, the existing database is copied to `quests.db.pre-v<N>-<time>.bak`
+  so a failed upgrade is always recoverable.
 - Backups: `plugins/Quest/backups/quests-YYYYMMDD-HHmmss.db`, written after a WAL
   checkpoint on the database thread. Automatic backups follow `database.backup.*`;
   `/quest admin backup` forces one; old files are pruned to `keep`.

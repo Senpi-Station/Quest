@@ -4,7 +4,9 @@ import com.quest.QuestPlugin;
 import com.quest.chains.QuestChainProgress;
 import com.quest.quest.QuestInstance;
 import com.quest.quest.QuestPeriod;
+import com.quest.quest.QuestStatus;
 import com.quest.storage.QuestRepository;
+import com.quest.util.MessageUtil;
 
 import org.bukkit.entity.Player;
 
@@ -78,6 +80,13 @@ public final class PlayerQuestManager {
                 cache.totalEarned(data.stats().totalEarned());
                 caches.put(uuid, cache);
                 cache.loaded(true);
+                // Paid chain stages are no longer needed: chain progress and history keep the record.
+                for (QuestInstance quest : cache.quests(QuestPeriod.CHAIN)) {
+                    if (quest.status() == QuestStatus.REWARDED) {
+                        cache.removeQuest(quest.instanceId());
+                        plugin.questRepository().delete(quest.instanceId());
+                    }
+                }
                 ensureAssignments(player, cache);
                 plugin.chainManager().reconcile(player, cache);
                 plugin.rewardService().retryPending(player);
@@ -202,6 +211,14 @@ public final class PlayerQuestManager {
         plugin.messages().send(player, "quest.completed",
                 "quest", quest.questName(),
                 "reward", plugin.economyManager().format(quest.reward()));
+        if (plugin.configManager().titleNotifications()) {
+            java.util.Map<String, String> titlePlaceholders = MessageUtil.placeholders(
+                    "quest", quest.questName(),
+                    "reward", plugin.economyManager().format(quest.reward()));
+            player.showTitle(net.kyori.adventure.title.Title.title(
+                    plugin.messages().get("quest.complete-title", titlePlaceholders),
+                    plugin.messages().get("quest.complete-subtitle", titlePlaceholders)));
+        }
         plugin.guiManager().playSound(player, "complete");
         plugin.guiManager().refresh(player);
     }
@@ -216,6 +233,15 @@ public final class PlayerQuestManager {
                 return null;
             });
         }
+    }
+
+    /** Saves one quest right away (used when an objective completes). */
+    public void saveNow(QuestInstance quest) {
+        plugin.questRepository().saveProgress(quest.snapshot()).exceptionally(error -> {
+            plugin.getLogger().log(Level.SEVERE, "Could not save quest progress for "
+                    + quest.questName(), com.quest.storage.DatabaseManager.unwrap(error));
+            return null;
+        });
     }
 
     public void saveAll() {

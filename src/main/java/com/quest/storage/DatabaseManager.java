@@ -24,6 +24,7 @@ public final class DatabaseManager implements AutoCloseable {
         T apply(Connection connection) throws SQLException;
     }
 
+    private final java.nio.file.Path databaseFile;
     private final String jdbcUrl;
     private final Logger logger;
     private final ExecutorService executor;
@@ -32,6 +33,7 @@ public final class DatabaseManager implements AutoCloseable {
     private volatile boolean closed;
 
     public DatabaseManager(java.nio.file.Path databaseFile, Logger logger) {
+        this.databaseFile = databaseFile;
         this.jdbcUrl = "jdbc:sqlite:" + databaseFile.toAbsolutePath();
         this.logger = logger;
         ThreadFactory factory = runnable -> {
@@ -50,8 +52,27 @@ public final class DatabaseManager implements AutoCloseable {
             statement.execute("PRAGMA foreign_keys=ON");
             statement.execute("PRAGMA busy_timeout=5000");
             statement.execute("PRAGMA synchronous=NORMAL");
+            statement.execute("PRAGMA wal_checkpoint(FULL)");
+        }
+        int version = userVersion(connection);
+        if (version > 0 && version < DatabaseMigrator.LATEST_VERSION) {
+            java.nio.file.Path backup = databaseFile.resolveSibling(databaseFile.getFileName()
+                    + ".pre-v" + version + "-" + System.currentTimeMillis() + ".bak");
+            try {
+                java.nio.file.Files.copy(databaseFile, backup);
+                logger.info("Backed up the database to " + backup.getFileName() + " before migrating.");
+            } catch (java.io.IOException exception) {
+                throw new SQLException("Could not back up the database before migration", exception);
+            }
         }
         new DatabaseMigrator(logger).migrate(connection);
+    }
+
+    private static int userVersion(Connection connection) throws SQLException {
+        try (var statement = connection.createStatement();
+             var result = statement.executeQuery("PRAGMA user_version")) {
+            return result.next() ? result.getInt(1) : 0;
+        }
     }
 
     public <T> CompletableFuture<T> supply(SqlFunction<T> function) {

@@ -2,6 +2,7 @@ package com.quest.economy;
 
 import com.quest.QuestPlugin;
 import com.quest.quest.QuestInstance;
+import com.quest.quest.QuestPeriod;
 import com.quest.quest.QuestStatus;
 import com.quest.storage.QuestRepository;
 import com.quest.storage.RewardRepository;
@@ -194,6 +195,11 @@ public final class RewardService {
             QuestInstance quest = cache.quest(paid.questInstanceId());
             if (quest != null) {
                 quest.status(QuestStatus.REWARDED);
+                if (quest.period() == QuestPeriod.CHAIN) {
+                    // The chain table and history keep the record; the stage row is done.
+                    cache.removeQuest(quest.instanceId());
+                    plugin.questRepository().delete(quest.instanceId());
+                }
             }
             cache.totalCompleted(cache.totalCompleted() + 1);
             cache.totalEarned(cache.totalEarned() + paid.amount());
@@ -259,6 +265,11 @@ public final class RewardService {
 
     public CompletableFuture<List<RewardTransaction>> transactionsFor(UUID playerUuid, int limit) {
         return repository.byPlayer(playerUuid, limit);
+    }
+
+    /** Transactions that need an admin: pending, mid-payment or ambiguous. */
+    public CompletableFuture<List<RewardTransaction>> uncertainTransactions() {
+        return repository.uncertain();
     }
 
     public CompletableFuture<Optional<RewardTransaction>> find(String transactionId) {

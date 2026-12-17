@@ -29,7 +29,11 @@ public final class Messages {
         if (!file.exists()) {
             plugin.saveResource("messages.yml", false);
         }
-        config = YamlConfiguration.loadConfiguration(file);
+        try (var bundled = plugin.getResource("messages.yml")) {
+            config = YamlDefaults.loadWithDefaults(bundled, file);
+        } catch (java.io.IOException exception) {
+            throw new ConfigException("Could not read the bundled messages.yml", exception);
+        }
         prefix = config.getString("prefix", "");
     }
 

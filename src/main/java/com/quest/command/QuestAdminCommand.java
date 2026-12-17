@@ -35,6 +35,10 @@ public final class QuestAdminCommand {
     }
 
     public boolean execute(CommandSender sender, String[] args) {
+        if (!plugin.isEnabled()) {
+            sender.sendMessage(MessageUtil.parse("&cQuest is not enabled - check the server log for configuration errors."));
+            return true;
+        }
         if (!sender.hasPermission("quest.admin")) {
             plugin.messages().send(sender, "no-permission");
             return true;
@@ -171,7 +175,22 @@ public final class QuestAdminCommand {
             return;
         }
         if (args.length < 2) {
-            plugin.messages().send(sender, "admin.usage-transactions");
+            // No player given: list everything that needs attention.
+            plugin.rewardService().uncertainTransactions().thenAccept(list -> mainThread(() -> {
+                if (list.isEmpty()) {
+                    plugin.messages().send(sender, "admin.transactions-none-uncertain");
+                    return;
+                }
+                plugin.messages().send(sender, "admin.transactions-uncertain-header",
+                        "count", String.valueOf(list.size()));
+                for (RewardTransaction transaction : list) {
+                    printTransactionLine(sender, transaction);
+                }
+                plugin.messages().send(sender, "admin.reconcile-usage");
+            })).exceptionally(error -> {
+                log(error);
+                return null;
+            });
             return;
         }
         resolve(args[1]).thenCompose(found -> {
@@ -187,15 +206,19 @@ public final class QuestAdminCommand {
             }
             plugin.messages().send(sender, "admin.transactions-header", "player", args[1]);
             for (RewardTransaction transaction : list) {
-                sender.sendMessage(MessageUtil.parse("&8- &f" + transaction.transactionId()
-                        + " &7" + transaction.status()
-                        + " &a" + plugin.economyManager().format(transaction.amount())
-                        + " &8(" + transaction.questInstanceId() + ")"));
+                printTransactionLine(sender, transaction);
             }
         })).exceptionally(error -> {
             log(error);
             return null;
         });
+    }
+
+    private void printTransactionLine(CommandSender sender, RewardTransaction transaction) {
+        sender.sendMessage(MessageUtil.parse("&8- &f" + transaction.transactionId()
+                + " &7" + transaction.status()
+                + " &a" + plugin.economyManager().format(transaction.amount())
+                + " &8(" + transaction.questInstanceId() + ")"));
     }
 
     private void reconcile(CommandSender sender, String[] args) {

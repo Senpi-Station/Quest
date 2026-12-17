@@ -57,6 +57,12 @@ anti-farming:
 chains:
   enabled: true
 
+notifications:
+  # Action bar message when a single objective completes.
+  actionbar: true
+  # Title/subtitle when a whole quest completes.
+  titles: true
+
 gui:
   enabled: true
   # Re-renders open menus (timer text, progress) at this interval.

@@ -143,6 +143,14 @@ class QuestGeneratorTest {
     }
 
     @Test
+    void generationSettingsRejectNegativeCounts() {
+        org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class,
+                () -> new GenerationSettings(-1, 5, java.util.Map.of(), java.util.Map.of(), 0, 1.0));
+        org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class,
+                () -> new GenerationSettings(7, 5, java.util.Map.of(), java.util.Map.of(), 0, Double.NaN));
+    }
+
+    @Test
     void multipleObjectivesAreKept() {
         QuestTemplate template = new QuestTemplate("multi", "Multi", QuestCategory.FARMING,
                 QuestDifficulty.NORMAL, 10, Set.of(QuestPeriod.DAILY), 100, 100,

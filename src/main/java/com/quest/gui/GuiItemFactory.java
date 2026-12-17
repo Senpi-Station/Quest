@@ -132,7 +132,42 @@ public final class GuiItemFactory {
                 "progress", String.valueOf(Math.round(stage * 100D / chain.stageCount())));
         GuiConfig.ItemText text = config.chainItemText();
         return build(icon, text.name(), text.lore(), placeholders,
-                "chain:" + chain.id(), progress != null, List.of());
+                "chain-view:" + chain.id(), progress != null, List.of());
+    }
+
+    public ItemStack chainStageItem(QuestChain chain, int stageIndex, QuestChainProgress progress) {
+        QuestChain.Stage stage = chain.stage(stageIndex);
+        Material material;
+        String status;
+        if (progress == null) {
+            material = Material.GRAY_DYE;
+            status = "Locked";
+        } else if (progress.status() == QuestChainProgress.ChainStatus.COMPLETED
+                || stageIndex < progress.currentStage()) {
+            material = Material.LIME_DYE;
+            status = "Completed";
+        } else if (stageIndex == progress.currentStage()) {
+            material = Material.YELLOW_DYE;
+            status = "In progress";
+        } else {
+            material = Material.GRAY_DYE;
+            status = "Locked";
+        }
+        List<String> objectiveLines = new ArrayList<>();
+        for (com.quest.quest.QuestObjectiveTemplate objective : stage.objectives()) {
+            String amount = objective.minAmount() == objective.maxAmount()
+                    ? String.valueOf(objective.minAmount())
+                    : objective.minAmount() + "-" + objective.maxAmount();
+            objectiveLines.add("&8» &7" + objective.describe() + " &8x" + amount);
+        }
+        Map<String, String> placeholders = MessageUtil.placeholders(
+                "stage", stage.name(),
+                "number", String.valueOf(stageIndex + 1),
+                "reward", plugin.economyManager().format(stage.reward()),
+                "status", status);
+        GuiConfig.ItemText text = plugin.guiConfig().chainStageItemText();
+        boolean glow = progress != null && stageIndex == progress.currentStage();
+        return build(material, text.name(), text.lore(), placeholders, null, glow, objectiveLines);
     }
 
     public ItemStack historyItem(QuestRepository.HistoryEntry entry) {

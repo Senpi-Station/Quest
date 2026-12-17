@@ -3,9 +3,12 @@ package com.quest.objective;
 import com.quest.QuestPlugin;
 import com.quest.player.PlayerQuestCache;
 import com.quest.quest.QuestInstance;
+import com.quest.quest.QuestObjective;
+import com.quest.util.MessageUtil;
 
 import org.bukkit.entity.Player;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
@@ -37,6 +40,7 @@ public final class ObjectiveService {
             return;
         }
         Set<QuestInstance> changed = new LinkedHashSet<>();
+        List<QuestObjective> completedNow = new ArrayList<>();
         Set<String> seen = new HashSet<>();
         String worldName = player.getWorld().getName().toUpperCase(java.util.Locale.ROOT);
         for (PlayerQuestCache.ObjectiveRef ref : refs) {
@@ -46,6 +50,20 @@ public final class ObjectiveService {
             }
             if (ref.objective().addProgress(amount) > 0) {
                 changed.add(ref.quest());
+                if (ref.objective().isCompleted()) {
+                    completedNow.add(ref.objective());
+                    // Persist immediately: losing progress on a crash is worse than one extra write.
+                    plugin.playerQuests().saveNow(ref.quest());
+                }
+            }
+        }
+        if (plugin.configManager().actionbarNotifications()) {
+            for (QuestObjective objective : completedNow) {
+                player.sendActionBar(plugin.messages().get("objective.completed-actionbar",
+                        MessageUtil.placeholders(
+                                "objective", objective.displayName(),
+                                "progress", String.valueOf(objective.displayProgress()),
+                                "required", String.valueOf(objective.requiredAmount()))));
             }
         }
         for (QuestInstance quest : changed) {

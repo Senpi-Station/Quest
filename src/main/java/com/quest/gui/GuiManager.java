@@ -1,6 +1,8 @@
 package com.quest.gui;
 
 import com.quest.QuestPlugin;
+import com.quest.chains.QuestChain;
+import com.quest.chains.QuestChainProgress;
 import com.quest.quest.QuestCategory;
 import com.quest.quest.QuestPeriod;
 import com.quest.storage.QuestRepository;
@@ -45,6 +47,17 @@ public final class GuiManager {
 
     public void openChains(Player player, int page) {
         new QuestChainMenu(plugin, new GuiView("chains", null, null, null, Math.max(0, page))).open(player);
+    }
+
+    public void openChainDetail(Player player, String chainId) {
+        QuestChain chain = plugin.chainManager().chain(chainId);
+        if (chain == null) {
+            return;
+        }
+        var cache = plugin.playerQuests().cache(player.getUniqueId());
+        QuestChainProgress progress = cache == null ? null : cache.chain(chainId);
+        new ChainDetailMenu(plugin, new GuiView("chain-detail", null, null, null, 0), chain, progress)
+                .open(player);
     }
 
     public void openDetail(Player player, UUID questId) {
@@ -167,9 +180,12 @@ public final class GuiManager {
             } catch (IllegalArgumentException ignored) {
                 // malformed action
             }
-        } else if (action.startsWith("chain:")) {
-            plugin.chainManager().start(player, action.substring("chain:".length()));
-            openChains(player);
+        } else if (action.startsWith("chain-view:")) {
+            openChainDetail(player, action.substring("chain-view:".length()));
+        } else if (action.startsWith("chain-start:")) {
+            String chainId = action.substring("chain-start:".length());
+            plugin.chainManager().start(player, chainId);
+            openChainDetail(player, chainId);
         }
     }
 

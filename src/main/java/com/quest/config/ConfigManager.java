@@ -50,6 +50,8 @@ public final class ConfigManager {
     private AntiFarmingSettings antiFarming;
     private GuiSettings gui;
     private boolean chainsEnabled;
+    private boolean actionbarNotifications;
+    private boolean titleNotifications;
     private boolean debug;
     private int recentTemplateAvoidanceDays;
 
@@ -103,6 +105,8 @@ public final class ConfigManager {
                 config.getBoolean("anti-farming.ignore-spawner-mobs", true),
                 config.getBoolean("anti-farming.require-fully-grown-crops", true));
         chainsEnabled = config.getBoolean("chains.enabled", true);
+        actionbarNotifications = config.getBoolean("notifications.actionbar", true);
+        titleNotifications = config.getBoolean("notifications.titles", true);
         gui = new GuiSettings(config.getBoolean("gui.enabled", true),
                 Math.max(1, config.getInt("gui.refresh-seconds", 5)));
         debug = config.getBoolean("logging.debug", false);
@@ -225,6 +229,16 @@ public final class ConfigManager {
     public boolean chainsEnabled() {
         ensureLoaded();
         return chainsEnabled;
+    }
+
+    public boolean actionbarNotifications() {
+        ensureLoaded();
+        return actionbarNotifications;
+    }
+
+    public boolean titleNotifications() {
+        ensureLoaded();
+        return titleNotifications;
     }
 
     public boolean debug() {

@@ -118,3 +118,15 @@ unzip -l target/Quest.jar | grep -E "com/quest/QuestPlugin.class|org/xerial/sqli
 ```
 The jar must contain the plugin classes, all five YAML resources and the SQLite
 driver - and no `io/papermc` or `net/milkbowl` classes.
+
+## Recent additions
+
+| # | Step | Expected |
+|---|---|---|
+| 56 | Click a chain in the Chains menu | Stage detail menu opens, each stage shows status and reward |
+| 57 | Press "Start / continue chain" in the detail menu | Chain starts (or reconciles), stage 1 quest is assigned |
+| 58 | Complete one objective | Action bar shows "objective (x/y)" |
+| 59 | Complete a whole quest | Completion title and subtitle appear |
+| 60 | Keep an older gui.yml/messages.yml, upgrade the plugin | Server starts; new menus/messages come from bundled defaults |
+| 61 | Stop the server while a reward row is PROCESSING, restart | Row becomes NEEDS_RECONCILIATION and is listed by `/quest admin transactions` with no player argument |
+| 62 | Set `notifications.actionbar: false` and reload | No action bar messages; the rest still works |
