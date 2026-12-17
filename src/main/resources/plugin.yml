@@ -1,0 +1,63 @@
+name: Quest
+version: '1.0.0'
+main: com.quest.QuestPlugin
+api-version: '26.4'
+description: Randomized daily and weekly RPG quests with chains, a journal GUI, SQLite persistence and Vault money rewards.
+authors: [Quest]
+softdepend: [Vault]
+
+commands:
+  quests:
+    description: Open your quest journal.
+    usage: /quests [daily|weekly|chains|history|stats]
+    aliases: [q]
+    permission: quest.use
+  quest:
+    description: Quest administration.
+    usage: /quest admin <reload|info|debug|reset|regenerate|resetall|transactions|reconcile|backup>
+    permission: quest.admin
+
+permissions:
+  quest.use:
+    description: Use the quest journal and player commands.
+    default: true
+  quest.admin:
+    description: All Quest admin commands.
+    default: op
+    children:
+      quest.admin.reload: true
+      quest.admin.info: true
+      quest.admin.debug: true
+      quest.admin.reset: true
+      quest.admin.regenerate: true
+      quest.admin.resetall: true
+      quest.admin.transactions: true
+      quest.admin.reconcile: true
+      quest.admin.backup: true
+  quest.admin.reload:
+    description: Reload Quest configuration.
+    default: op
+  quest.admin.info:
+    description: Inspect Quest and player state.
+    default: op
+  quest.admin.debug:
+    description: Toggle Quest debug logging.
+    default: op
+  quest.admin.reset:
+    description: Reset one player's quests.
+    default: op
+  quest.admin.regenerate:
+    description: Delete and regenerate one player's quests.
+    default: op
+  quest.admin.resetall:
+    description: Reset every known player's quests.
+    default: op
+  quest.admin.transactions:
+    description: Inspect reward transactions.
+    default: op
+  quest.admin.reconcile:
+    description: Resolve uncertain reward transactions.
+    default: op
+  quest.admin.backup:
+    description: Create a database backup.
+    default: op

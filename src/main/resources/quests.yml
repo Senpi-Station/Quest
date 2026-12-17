@@ -1,0 +1,416 @@
+# Built-in quest templates. Each player gets a randomized subset of these.
+# Objective types: MINE_BLOCK KILL_ENTITY HARVEST_CROP BREED_ANIMAL COLLECT_FARM_PRODUCT
+#                  CATCH_FISH CRAFT_ITEM COLLECT_ITEM TRAVEL_DISTANCE DISCOVER_BIOME
+#                  VISIT_WORLD PLACE_BLOCK
+# Group aliases: ORES LOGS LEAVES (materials), MONSTER ANIMAL (entities)
+# Optional objective keys: world: <world name> (only counts there), name: <display override>
+# amount is a number or { min, max }.
+
+templates:
+  coal_seams:
+    name: "Coal Seams"
+    category: MINING
+    difficulty: EASY
+    weight: 12
+    reward: { min: 80, max: 140 }
+    objectives:
+      - type: MINE_BLOCK
+        targets: [COAL_ORE, DEEPSLATE_COAL_ORE]
+        amount: { min: 16, max: 32 }
+
+  iron_rush:
+    name: "Iron Rush"
+    category: MINING
+    difficulty: NORMAL
+    weight: 10
+    reward: { min: 150, max: 240 }
+    objectives:
+      - type: MINE_BLOCK
+        targets: [IRON_ORE, DEEPSLATE_IRON_ORE]
+        amount: { min: 24, max: 40 }
+
+  gold_fever:
+    name: "Gold Fever"
+    category: MINING
+    difficulty: HARD
+    weight: 7
+    reward: { min: 300, max: 450 }
+    objectives:
+      - type: MINE_BLOCK
+        targets: [GOLD_ORE, DEEPSLATE_GOLD_ORE, NETHER_GOLD_ORE]
+        amount: { min: 16, max: 28 }
+
+  diamond_hunt:
+    name: "Diamond Hunt"
+    category: MINING
+    difficulty: EPIC
+    weight: 4
+    periods: [WEEKLY]
+    reward: { min: 600, max: 900 }
+    objectives:
+      - type: MINE_BLOCK
+        targets: [DIAMOND_ORE, DEEPSLATE_DIAMOND_ORE]
+        amount: { min: 4, max: 8 }
+
+  stone_quarry:
+    name: "Stone Quarry"
+    category: MINING
+    difficulty: EASY
+    weight: 12
+    reward: { min: 60, max: 100 }
+    objectives:
+      - type: MINE_BLOCK
+        targets: [STONE, COBBLESTONE, DEEPSLATE]
+        amount: { min: 64, max: 128 }
+
+  ore_generalist:
+    name: "Ore Generalist"
+    category: MINING
+    difficulty: NORMAL
+    weight: 8
+    reward: { min: 180, max: 260 }
+    objectives:
+      - type: MINE_BLOCK
+        targets: [ORES]
+        amount: { min: 32, max: 48 }
+
+  lumberjack:
+    name: "Lumberjack"
+    category: GATHERING
+    difficulty: EASY
+    weight: 10
+    reward: { min: 70, max: 120 }
+    objectives:
+      - type: MINE_BLOCK
+        targets: [LOGS]
+        amount: { min: 24, max: 48 }
+
+  zombie_patrol:
+    name: "Zombie Patrol"
+    category: COMBAT
+    difficulty: EASY
+    weight: 12
+    reward: { min: 80, max: 130 }
+    objectives:
+      - type: KILL_ENTITY
+        targets: [ZOMBIE, HUSK, DROWNED]
+        amount: { min: 10, max: 20 }
+
+  skeleton_skirmish:
+    name: "Skeleton Skirmish"
+    category: COMBAT
+    difficulty: NORMAL
+    weight: 10
+    reward: { min: 140, max: 200 }
+    objectives:
+      - type: KILL_ENTITY
+        targets: [SKELETON, STRAY, BOGGED]
+        amount: { min: 12, max: 20 }
+
+  monster_hunter:
+    name: "Monster Hunter"
+    category: COMBAT
+    difficulty: NORMAL
+    weight: 10
+    reward: { min: 220, max: 320 }
+    objectives:
+      - type: KILL_ENTITY
+        targets: [MONSTER]
+        amount: { min: 25, max: 40 }
+
+  creeper_control:
+    name: "Creeper Control"
+    category: COMBAT
+    difficulty: HARD
+    weight: 6
+    reward: { min: 250, max: 380 }
+    objectives:
+      - type: KILL_ENTITY
+        targets: [CREEPER]
+        amount: { min: 6, max: 12 }
+
+  spider_purge:
+    name: "Spider Purge"
+    category: COMBAT
+    difficulty: EASY
+    weight: 10
+    reward: { min: 70, max: 120 }
+    objectives:
+      - type: KILL_ENTITY
+        targets: [SPIDER, CAVE_SPIDER]
+        amount: { min: 8, max: 16 }
+
+  nether_hunt:
+    name: "Nether Hunt"
+    category: COMBAT
+    difficulty: EPIC
+    weight: 4
+    periods: [WEEKLY]
+    reward: { min: 500, max: 750 }
+    objectives:
+      - type: KILL_ENTITY
+        targets: [BLAZE, WITHER_SKELETON, MAGMA_CUBE]
+        world: world_nether
+        amount: { min: 8, max: 15 }
+
+  wheat_harvest:
+    name: "Wheat Harvest"
+    category: FARMING
+    difficulty: EASY
+    weight: 12
+    reward: { min: 60, max: 110 }
+    objectives:
+      - type: HARVEST_CROP
+        targets: [WHEAT, CARROTS, POTATOES, BEETROOTS]
+        amount: { min: 32, max: 64 }
+
+  berry_picking:
+    name: "Berry Picking"
+    category: FARMING
+    difficulty: EASY
+    weight: 8
+    reward: { min: 50, max: 90 }
+    objectives:
+      - type: HARVEST_CROP
+        targets: [SWEET_BERRY_BUSH]
+        amount: { min: 16, max: 32 }
+
+  animal_breeder:
+    name: "Animal Breeder"
+    category: FARMING
+    difficulty: NORMAL
+    weight: 9
+    reward: { min: 120, max: 200 }
+    objectives:
+      - type: BREED_ANIMAL
+        targets: [COW, PIG, SHEEP, CHICKEN, RABBIT]
+        amount: { min: 8, max: 16 }
+
+  farm_collection:
+    name: "Farm Collection"
+    category: FARMING
+    difficulty: NORMAL
+    weight: 9
+    reward: { min: 100, max: 170 }
+    objectives:
+      - type: COLLECT_FARM_PRODUCT
+        targets: [WHEAT, CARROT, POTATO, BEETROOT, EGG]
+        amount: { min: 24, max: 48 }
+
+  harvest_feast:
+    name: "Harvest Feast"
+    category: FARMING
+    difficulty: HARD
+    weight: 6
+    periods: [WEEKLY]
+    reward: { min: 260, max: 400 }
+    objectives:
+      - type: HARVEST_CROP
+        targets: [WHEAT, CARROTS, POTATOES, BEETROOTS, NETHER_WART]
+        amount: { min: 64, max: 128 }
+      - type: BREED_ANIMAL
+        targets: [COW, PIG, SHEEP]
+        amount: { min: 6, max: 12 }
+
+  casual_angler:
+    name: "Casual Angler"
+    category: FISHING
+    difficulty: EASY
+    weight: 10
+    reward: { min: 60, max: 110 }
+    objectives:
+      - type: CATCH_FISH
+        amount: { min: 10, max: 20 }
+
+  salmon_run:
+    name: "Salmon Run"
+    category: FISHING
+    difficulty: NORMAL
+    weight: 8
+    reward: { min: 120, max: 190 }
+    objectives:
+      - type: CATCH_FISH
+        targets: [SALMON, COD]
+        amount: { min: 12, max: 24 }
+
+  deep_sea_fisher:
+    name: "Deep Sea Fisher"
+    category: FISHING
+    difficulty: EPIC
+    weight: 4
+    periods: [WEEKLY]
+    reward: { min: 400, max: 600 }
+    objectives:
+      - type: CATCH_FISH
+        amount: { min: 40, max: 60 }
+
+  tool_smith:
+    name: "Tool Smith"
+    category: CRAFTING
+    difficulty: EASY
+    weight: 10
+    reward: { min: 70, max: 120 }
+    objectives:
+      - type: CRAFT_ITEM
+        targets: [WOODEN_PICKAXE, WOODEN_AXE, WOODEN_SHOVEL, STONE_PICKAXE, STONE_AXE]
+        amount: { min: 4, max: 8 }
+
+  torch_maker:
+    name: "Torch Maker"
+    category: CRAFTING
+    difficulty: EASY
+    weight: 10
+    reward: { min: 50, max: 90 }
+    objectives:
+      - type: CRAFT_ITEM
+        targets: [TORCH]
+        amount: { min: 32, max: 64 }
+
+  baker:
+    name: "Baker"
+    category: CRAFTING
+    difficulty: NORMAL
+    weight: 9
+    reward: { min: 130, max: 200 }
+    objectives:
+      - type: CRAFT_ITEM
+        targets: [BREAD, CAKE, COOKIE]
+        amount: { min: 8, max: 16 }
+
+  master_crafter:
+    name: "Master Crafter"
+    category: CRAFTING
+    difficulty: HARD
+    weight: 5
+    periods: [WEEKLY]
+    reward: { min: 300, max: 450 }
+    objectives:
+      - type: CRAFT_ITEM
+        targets: [IRON_PICKAXE, IRON_AXE, IRON_SWORD, IRON_CHESTPLATE]
+        amount: { min: 2, max: 4 }
+
+  resource_hoarder:
+    name: "Resource Hoarder"
+    category: GATHERING
+    difficulty: NORMAL
+    weight: 10
+    reward: { min: 120, max: 200 }
+    objectives:
+      - type: COLLECT_ITEM
+        targets: [IRON_INGOT, GOLD_INGOT, DIAMOND]
+        amount: { min: 16, max: 32 }
+
+  arrow_supply:
+    name: "Arrow Supply"
+    category: GATHERING
+    difficulty: EASY
+    weight: 9
+    reward: { min: 60, max: 100 }
+    objectives:
+      - type: COLLECT_ITEM
+        targets: [ARROW, BONE, STRING, FLINT]
+        amount: { min: 24, max: 48 }
+
+  wandering_traveler:
+    name: "Wandering Traveler"
+    category: EXPLORATION
+    difficulty: NORMAL
+    weight: 10
+    reward: { min: 110, max: 180 }
+    objectives:
+      - type: TRAVEL_DISTANCE
+        amount: { min: 800, max: 1600 }
+
+  long_journey:
+    name: "Long Journey"
+    category: EXPLORATION
+    difficulty: HARD
+    weight: 6
+    periods: [WEEKLY]
+    reward: { min: 250, max: 380 }
+    objectives:
+      - type: TRAVEL_DISTANCE
+        amount: { min: 3000, max: 6000 }
+
+  biome_seeker:
+    name: "Biome Seeker"
+    category: EXPLORATION
+    difficulty: NORMAL
+    weight: 9
+    reward: { min: 130, max: 200 }
+    objectives:
+      - type: DISCOVER_BIOME
+        targets: [PLAINS, DESERT, FOREST, TAIGA, SWAMP, JUNGLE]
+        amount: 1
+
+  world_tour:
+    name: "World Tour"
+    category: EXPLORATION
+    difficulty: HARD
+    weight: 5
+    periods: [WEEKLY]
+    reward: { min: 250, max: 400 }
+    objectives:
+      - type: VISIT_WORLD
+        targets: [world, world_nether, world_the_end]
+        amount: 1
+
+  spawn_pilgrimage:
+    name: "Spawn Pilgrimage"
+    category: EXPLORATION
+    difficulty: EASY
+    weight: 8
+    reward: { min: 60, max: 100 }
+    objectives:
+      # world,x,y,z,radius - a location visit objective
+      - type: VISIT_LOCATION
+        targets: ["world,0,64,0,64"]
+        amount: 1
+
+  mason:
+    name: "Mason"
+    category: BUILDING
+    difficulty: EASY
+    weight: 10
+    reward: { min: 70, max: 120 }
+    objectives:
+      - type: PLACE_BLOCK
+        targets: [COBBLESTONE, STONE_BRICKS, BRICKS]
+        amount: { min: 32, max: 64 }
+
+  carpenter:
+    name: "Carpenter"
+    category: BUILDING
+    difficulty: NORMAL
+    weight: 9
+    reward: { min: 120, max: 190 }
+    objectives:
+      - type: PLACE_BLOCK
+        targets: [OAK_PLANKS, OAK_STAIRS, OAK_SLAB, OAK_FENCE]
+        amount: { min: 24, max: 48 }
+
+  lightkeeper:
+    name: "Lightkeeper"
+    category: BUILDING
+    difficulty: NORMAL
+    weight: 8
+    reward: { min: 100, max: 160 }
+    objectives:
+      - type: PLACE_BLOCK
+        targets: [TORCH, LANTERN, GLOWSTONE]
+        amount: { min: 16, max: 32 }
+
+  grand_architect:
+    name: "Grand Architect"
+    category: BUILDING
+    difficulty: EPIC
+    weight: 4
+    periods: [WEEKLY]
+    reward: { min: 500, max: 800 }
+    objectives:
+      - type: PLACE_BLOCK
+        targets: [STONE_BRICKS, BRICKS, QUARTZ_BLOCK]
+        amount: { min: 128, max: 256 }
+      - type: CRAFT_ITEM
+        targets: [SCAFFOLDING]
+        amount: { min: 16, max: 32 }

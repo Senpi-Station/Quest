@@ -1,0 +1,66 @@
+# Quest configuration.
+# Every value is validated on startup and on /quest admin reload.
+# Invalid values stop the plugin with a clear error instead of silently using a default.
+
+quests:
+  # Exactly this many quests per player per daily/weekly cycle.
+  daily-count: 7
+  weekly-count: 5
+  # Soft cap on quests from one category per cycle (0 disables balancing).
+  max-per-category: 3
+  # Completed templates are avoided for this many days when possible.
+  recent-template-avoidance-days: 14
+  # Multiplies every generated money reward (1.0 = unchanged).
+  reward-multiplier: 1.0
+  difficulty-weights:
+    EASY: 40
+    NORMAL: 30
+    HARD: 20
+    EPIC: 10
+  category-weights:
+    MINING: 10
+    COMBAT: 10
+    FARMING: 10
+    FISHING: 10
+    CRAFTING: 10
+    GATHERING: 10
+    EXPLORATION: 10
+    BUILDING: 10
+
+reset:
+  # IANA zone id (e.g. Europe/Berlin) or "auto" for the server JVM timezone.
+  # DST transitions are handled by java.time.
+  timezone: "auto"
+  daily-time: "00:00"
+  weekly-day: MONDAY
+  weekly-time: "00:00"
+
+database:
+  # Stored inside plugins/Quest/.
+  file: "quests.db"
+  backup:
+    enabled: true
+    every-hours: 24
+    keep: 7
+
+economy:
+  enabled: true
+  currency-name: "USD"
+
+anti-farming:
+  ignore-creative-mode: true
+  ignore-player-placed-blocks: true
+  placed-block-memory-minutes: 10
+  ignore-spawner-mobs: true
+  require-fully-grown-crops: true
+
+chains:
+  enabled: true
+
+gui:
+  enabled: true
+  # Re-renders open menus (timer text, progress) at this interval.
+  refresh-seconds: 5
+
+logging:
+  debug: false

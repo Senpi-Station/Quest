@@ -1,0 +1,88 @@
+# Quest chains: multi-stage story quests with their own rewards.
+# A stage unlocks the next one. Progress is stored per player in SQLite.
+# continue-across-cycles: true keeps chain progress forever; false resets the chain
+# to stage 1 at the next reset. reset-period selects that reset: DAILY or WEEKLY.
+
+chains:
+  miners_journey:
+    name: "The Miner's Journey"
+    description: "From coal dust to diamonds: prove yourself underground."
+    icon: DIAMOND_PICKAXE
+    continue-across-cycles: true
+    stages:
+      - name: "First Steps"
+        reward: 150
+        objectives:
+          - type: MINE_BLOCK
+            targets: [COAL_ORE, DEEPSLATE_COAL_ORE]
+            amount: 32
+      - name: "Iron Will"
+        reward: 400
+        objectives:
+          - type: MINE_BLOCK
+            targets: [IRON_ORE, DEEPSLATE_IRON_ORE]
+            amount: 64
+      - name: "Gold Rush"
+        reward: 750
+        objectives:
+          - type: MINE_BLOCK
+            targets: [GOLD_ORE, DEEPSLATE_GOLD_ORE, NETHER_GOLD_ORE]
+            amount: 32
+      - name: "Diamond Depths"
+        reward: 1500
+        objectives:
+          - type: MINE_BLOCK
+            targets: [DIAMOND_ORE, DEEPSLATE_DIAMOND_ORE]
+            amount: 16
+
+  anglers_tale:
+    name: "The Angler's Tale"
+    description: "Patience, a good rod and a lot of fish."
+    icon: FISHING_ROD
+    continue-across-cycles: true
+    stages:
+      - name: "First Cast"
+        reward: 100
+        objectives:
+          - type: CATCH_FISH
+            amount: 15
+      - name: "River Runner"
+        reward: 250
+        objectives:
+          - type: CATCH_FISH
+            targets: [SALMON, COD]
+            amount: 10
+      - name: "Old Salt"
+        reward: 600
+        objectives:
+          - type: CATCH_FISH
+            amount: 30
+
+  farmhands_life:
+    name: "Farmhand's Life"
+    description: "Tend the land, raise the animals, reap the feast."
+    icon: WHEAT
+    continue-across-cycles: false
+    reset-period: DAILY
+    stages:
+      - name: "Sowing Season"
+        reward: 100
+        objectives:
+          - type: HARVEST_CROP
+            targets: [WHEAT, CARROTS, POTATOES, BEETROOTS]
+            amount: 32
+      - name: "Happy Herd"
+        reward: 250
+        objectives:
+          - type: BREED_ANIMAL
+            targets: [COW, PIG, SHEEP, CHICKEN]
+            amount: 6
+      - name: "Harvest Festival"
+        reward: 500
+        objectives:
+          - type: HARVEST_CROP
+            targets: [WHEAT, CARROTS, POTATOES, BEETROOTS]
+            amount: 64
+          - type: BREED_ANIMAL
+            targets: [COW, PIG, SHEEP]
+            amount: 8

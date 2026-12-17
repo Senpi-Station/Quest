@@ -1,0 +1,16 @@
+# Build output
+target/
+
+# Runtime data (never commit a live database)
+*.db
+*.db-wal
+*.db-shm
+backups/
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/

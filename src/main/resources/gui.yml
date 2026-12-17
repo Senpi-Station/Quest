@@ -1,0 +1,371 @@
+# Quest GUI layout. Every slot, material, name, lore and sound is configurable.
+# Placeholders: {player} {balance} {daily} {weekly} {daily-active} {weekly-active}
+#               {completed} {earned} {time} {time-weekly} {period} {category}
+#               {page} {pages} {quest} {difficulty} {reward} {status} {progress}
+#               {expires} {objectives} {chain} {description} {stage} {stages} {date}
+
+sounds:
+  open: BLOCK_ENDER_CHEST_OPEN
+  click: UI_BUTTON_CLICK
+  complete: ENTITY_PLAYER_LEVELUP
+  error: ENTITY_VILLAGER_NO
+
+menus:
+  main:
+    title: "&8Quest Journal"
+    size: 54
+    border:
+      enabled: true
+      material: BLACK_STAINED_GLASS_PANE
+    buttons:
+      info:
+        slot: 4
+        material: BOOK
+        name: "&6&l{player}"
+        lore:
+          - "&7Balance: &a{balance}"
+          - "&7Completed: &f{completed}"
+          - "&7Earned: &a{earned}"
+          - ""
+          - "&7Daily resets in &f{time}"
+          - "&7Weekly resets in &f{time-weekly}"
+      daily:
+        slot: 20
+        material: CLOCK
+        name: "&e&lDaily Quests"
+        lore:
+          - "&7{daily-active} active quests"
+          - "&7Resets in &f{time}"
+          - ""
+          - "&eClick to view"
+      weekly:
+        slot: 24
+        material: COMPASS
+        name: "&b&lWeekly Quests"
+        lore:
+          - "&7{weekly-active} active quests"
+          - "&7Resets in &f{time-weekly}"
+          - ""
+          - "&eClick to view"
+      categories:
+        slot: 22
+        material: CHEST
+        name: "&d&lQuest Categories"
+        lore:
+          - "&7Browse quests by category"
+          - ""
+          - "&eClick to view"
+      chains:
+        slot: 30
+        material: CHAIN
+        name: "&6&lQuest Chains"
+        lore:
+          - "&7Multi-stage story quests"
+          - ""
+          - "&eClick to view"
+      history:
+        slot: 32
+        material: WRITABLE_BOOK
+        name: "&f&lQuest History"
+        lore:
+          - "&7Everything you completed"
+          - ""
+          - "&eClick to view"
+      stats:
+        slot: 28
+        material: EXPERIENCE_BOTTLE
+        name: "&a&lStatistics"
+        lore:
+          - "&7Your lifetime quest stats"
+          - ""
+          - "&eClick to view"
+      close:
+        slot: 49
+        material: BARRIER
+        name: "&cClose"
+
+  daily:
+    title: "&8Daily Quests &7(page {page})"
+    size: 54
+    border:
+      enabled: true
+      material: BLACK_STAINED_GLASS_PANE
+    item-slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34]
+    buttons:
+      daily-tab:
+        slot: 3
+        material: CLOCK
+        name: "&eDaily Quests"
+      weekly-tab:
+        slot: 5
+        material: COMPASS
+        name: "&bWeekly Quests"
+      back:
+        slot: 45
+        material: ARROW
+        name: "&7Back"
+      prev:
+        slot: 48
+        material: PAPER
+        name: "&7Previous page"
+      next:
+        slot: 50
+        material: PAPER
+        name: "&7Next page"
+      close:
+        slot: 53
+        material: BARRIER
+        name: "&cClose"
+
+  weekly:
+    title: "&8Weekly Quests &7(page {page})"
+    size: 54
+    border:
+      enabled: true
+      material: BLACK_STAINED_GLASS_PANE
+    item-slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34]
+    buttons:
+      daily-tab:
+        slot: 3
+        material: CLOCK
+        name: "&eDaily Quests"
+      weekly-tab:
+        slot: 5
+        material: COMPASS
+        name: "&bWeekly Quests"
+      back:
+        slot: 45
+        material: ARROW
+        name: "&7Back"
+      prev:
+        slot: 48
+        material: PAPER
+        name: "&7Previous page"
+      next:
+        slot: 50
+        material: PAPER
+        name: "&7Next page"
+      close:
+        slot: 53
+        material: BARRIER
+        name: "&cClose"
+
+  categories:
+    title: "&8Quest Categories"
+    size: 27
+    border:
+      enabled: true
+      material: BLACK_STAINED_GLASS_PANE
+    category-slots:
+      MINING: 10
+      COMBAT: 11
+      FARMING: 12
+      FISHING: 13
+      CRAFTING: 14
+      GATHERING: 15
+      EXPLORATION: 16
+      BUILDING: 17
+    buttons:
+      back:
+        slot: 18
+        material: ARROW
+        name: "&7Back"
+      close:
+        slot: 26
+        material: BARRIER
+        name: "&cClose"
+
+  detail:
+    title: "&8Quest Details"
+    size: 45
+    border:
+      enabled: true
+      material: BLACK_STAINED_GLASS_PANE
+    detail-slot: 13
+    buttons:
+      back:
+        slot: 36
+        material: ARROW
+        name: "&7Back"
+      close:
+        slot: 44
+        material: BARRIER
+        name: "&cClose"
+
+  chains:
+    title: "&8Quest Chains &7(page {page})"
+    size: 54
+    border:
+      enabled: true
+      material: BLACK_STAINED_GLASS_PANE
+    item-slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34]
+    buttons:
+      back:
+        slot: 45
+        material: ARROW
+        name: "&7Back"
+      prev:
+        slot: 48
+        material: PAPER
+        name: "&7Previous page"
+      next:
+        slot: 50
+        material: PAPER
+        name: "&7Next page"
+      close:
+        slot: 53
+        material: BARRIER
+        name: "&cClose"
+
+  history:
+    title: "&8Quest History &7(page {page})"
+    size: 54
+    border:
+      enabled: true
+      material: BLACK_STAINED_GLASS_PANE
+    item-slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34]
+    buttons:
+      back:
+        slot: 45
+        material: ARROW
+        name: "&7Back"
+      prev:
+        slot: 48
+        material: PAPER
+        name: "&7Previous page"
+      next:
+        slot: 50
+        material: PAPER
+        name: "&7Next page"
+      close:
+        slot: 53
+        material: BARRIER
+        name: "&cClose"
+
+  stats:
+    title: "&8Statistics"
+    size: 45
+    border:
+      enabled: true
+      material: BLACK_STAINED_GLASS_PANE
+    stats-slot: 13
+    buttons:
+      back:
+        slot: 36
+        material: ARROW
+        name: "&7Back"
+      close:
+        slot: 44
+        material: BARRIER
+        name: "&cClose"
+
+category-items:
+  MINING:
+    material: IRON_PICKAXE
+    name: "&bMining"
+    lore:
+      - "&7Break blocks and mine ores"
+      - "&7Active quests: &f{count}"
+  COMBAT:
+    material: IRON_SWORD
+    name: "&cCombat"
+    lore:
+      - "&7Defeat hostile creatures"
+      - "&7Active quests: &f{count}"
+  FARMING:
+    material: WHEAT
+    name: "&aFarming"
+    lore:
+      - "&7Harvest, breed and gather farm goods"
+      - "&7Active quests: &f{count}"
+  FISHING:
+    material: FISHING_ROD
+    name: "&3Fishing"
+    lore:
+      - "&7Catch fish and treasures"
+      - "&7Active quests: &f{count}"
+  CRAFTING:
+    material: CRAFTING_TABLE
+    name: "&eCrafting"
+    lore:
+      - "&7Craft useful items"
+      - "&7Active quests: &f{count}"
+  GATHERING:
+    material: CHEST_MINECART
+    name: "&6Gathering"
+    lore:
+      - "&7Collect materials and drops"
+      - "&7Active quests: &f{count}"
+  EXPLORATION:
+    material: MAP
+    name: "&dExploration"
+    lore:
+      - "&7Travel, discover biomes and visit worlds"
+      - "&7Active quests: &f{count}"
+  BUILDING:
+    material: BRICKS
+    name: "&9Building"
+    lore:
+      - "&7Place blocks and build structures"
+      - "&7Active quests: &f{count}"
+
+quest-items:
+  material-by-category:
+    MINING: STONE_PICKAXE
+    COMBAT: IRON_SWORD
+    FARMING: WHEAT
+    FISHING: FISHING_ROD
+    CRAFTING: CRAFTING_TABLE
+    GATHERING: CHEST
+    EXPLORATION: MAP
+    BUILDING: BRICKS
+  material-default: PAPER
+  material-completed: LIME_DYE
+  glow-when-completed: true
+  name: "{status-color}&l{quest}"
+  objective-line: "&8» &7{objective} &8({progress}/{required})"
+  objective-line-completed: "&8» &a{objective} &8({progress}/{required}) &a✔"
+  lore:
+    - "&8{category} &8| &7{difficulty}"
+    - ""
+    - "{objectives}"
+    - ""
+    - "&7Progress: &f{progress}%"
+    - "&7Reward: &a{reward}"
+    - "&7Status: {status-color}{status}"
+    - "&7Expires: &f{expires}"
+    - ""
+    - "&eClick for details"
+
+chain-items:
+  name: "&6&l{chain}"
+  lore:
+    - "&7{description}"
+    - ""
+    - "&7Stage: &f{stage}&7/&f{stages}"
+    - "&7Progress: &f{progress}%"
+    - "&7Status: &f{status}"
+    - ""
+    - "&eClick to start or continue"
+
+history-items:
+  name: "&f{quest}"
+  lore:
+    - "&8{period} &8| &7{date}"
+    - "&7Reward: &a{reward}"
+    - "&7Payment: &f{status}"
+
+statistics-items:
+  name: "&6&l{player}'s Statistics"
+  lore:
+    - "&7Quests completed: &f{completed}"
+    - "&7Daily completed: &f{daily}"
+    - "&7Weekly completed: &f{weekly}"
+    - "&7Chain quests: &f{chain-quests}"
+    - "&7Chains finished: &f{chains}"
+    - ""
+    - "&7Total earned: &a{earned}"
+    - "&7Balance: &a{balance}"
+    - ""
+    - "&7Active daily: &f{active-daily}"
+    - "&7Active weekly: &f{active-weekly}"
