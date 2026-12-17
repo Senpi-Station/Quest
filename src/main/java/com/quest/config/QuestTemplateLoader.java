@@ -97,12 +97,6 @@ public final class QuestTemplateLoader {
         List<QuestObjectiveTemplate> objectives = objectiveMaps.stream()
                 .map(map -> ObjectiveTemplateParser.parse(map, context + ".objectives"))
                 .toList();
-        for (QuestObjectiveTemplate objective : objectives) {
-            if (!objective.type().category().equals(category)) {
-                logger.warning(context + ": objective " + objective.type()
-                        + " belongs to category " + objective.type().category() + " but the quest is " + category);
-            }
-        }
 
         try {
             return new QuestTemplate(id, name, category, difficulty, weight, periods, minReward, maxReward, objectives);

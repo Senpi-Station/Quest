@@ -57,7 +57,7 @@ menus:
           - "&eClick to view"
       chains:
         slot: 30
-        material: CHAIN
+        material: IRON_CHAIN
         name: "&6&lQuest Chains"
         lore:
           - "&7Multi-stage story quests"

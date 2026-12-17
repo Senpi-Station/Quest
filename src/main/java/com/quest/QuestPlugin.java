@@ -105,7 +105,9 @@ public final class QuestPlugin extends JavaPlugin {
         }
         saveDefaultConfig();
         for (String resource : new String[]{"quests.yml", "gui.yml", "messages.yml", "chains.yml"}) {
-            saveResource(resource, false);
+            if (!new File(getDataFolder(), resource).exists()) {
+                saveResource(resource, false);
+            }
         }
 
         configManager = new ConfigManager(this);

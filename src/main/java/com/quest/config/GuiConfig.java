@@ -251,12 +251,21 @@ public final class GuiConfig {
             throw new ConfigException("gui.yml: " + context + " is missing");
         }
         String wanted = raw.trim();
+        String wantedNormalized = normalizeSound(wanted);
         for (Sound sound : Registry.SOUNDS) {
-            if (sound.name().equalsIgnoreCase(wanted) || sound.key().value().equalsIgnoreCase(wanted)) {
+            String key = sound.key().value();
+            if (key.equalsIgnoreCase(wanted)
+                    || normalizeSound(key).equals(wantedNormalized)
+                    || (sound.name() != null && sound.name().equalsIgnoreCase(wanted))) {
                 return sound;
             }
         }
         throw new ConfigException("gui.yml: " + context + ": unknown sound '" + raw + "'");
+    }
+
+    /** "block.ender_chest.open" and "BLOCK_ENDER_CHEST_OPEN" normalize to the same token. */
+    private static String normalizeSound(String value) {
+        return value.toUpperCase(Locale.ROOT).replace('.', '_').replace(':', '_');
     }
 
     private ItemText itemText(ConfigurationSection section, ItemText fallback) {

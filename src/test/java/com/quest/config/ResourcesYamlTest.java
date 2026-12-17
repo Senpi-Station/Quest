@@ -109,6 +109,29 @@ class ResourcesYamlTest {
         validateObjectives("chains.yml", "chains");
     }
 
+    @Test
+    void guiMaterialsExist() {
+        walkForMaterials(load("gui.yml"), "gui.yml");
+    }
+
+    private void walkForMaterials(Object node, String path) {
+        if (node instanceof Map<?, ?> map) {
+            for (Map.Entry<?, ?> entry : map.entrySet()) {
+                if ("material".equals(String.valueOf(entry.getKey())) && entry.getValue() instanceof String value) {
+                    org.junit.jupiter.api.Assertions.assertNotNull(
+                            org.bukkit.Material.matchMaterial(value.toUpperCase(java.util.Locale.ROOT)),
+                            path + ": unknown material " + value);
+                } else {
+                    walkForMaterials(entry.getValue(), path + "." + entry.getKey());
+                }
+            }
+        } else if (node instanceof List<?> list) {
+            for (int i = 0; i < list.size(); i++) {
+                walkForMaterials(list.get(i), path + "[" + i + "]");
+            }
+        }
+    }
+
     @SuppressWarnings("unchecked")
     private void validateObjectives(String resource, String rootKey) {
         Map<String, Object> roots = (Map<String, Object>) load(resource).get(rootKey);
