@@ -298,3 +298,23 @@ including DST, reward transaction state machine, SQLite migrations and repositor
 round-trips, validation helpers and bundled YAML integrity (`mvn test`).
 
 Manual Paper checklist: see [TESTING.md](TESTING.md).
+
+## Verification on a live Paper 26.4 server
+
+Besides the automated tests, the built jar was exercised on a real Paper 26.4 server
+(Vault + EssentialsX economy) with a headless 26.1 client connected through
+ViaBackwards:
+
+- Joining assigned exactly 7 daily and 5 weekly quests, persisted in SQLite.
+- GUI navigation worked: journal, daily list, quest details, chains, chain details.
+- Objective progress persisted for block mining, material group aliases, crop
+  harvesting and mob kills.
+- A completed quest paid its reward through Vault: transaction `PAID`, history
+  `PAID`, quest `REWARDED`, balance updated.
+- A two-stage chain started from the GUI, advanced after stage 1 and completed,
+  paying both stage rewards.
+- A daily reset boundary regenerated the cycle: old quests `EXPIRED`, 7 new
+  `ACTIVE`, weekly quests untouched, no duplicate templates.
+
+Caveats: single-player flows only (multi-player load was not stress tested), and
+the GUI was verified structurally, not visually.
